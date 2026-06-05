@@ -4,10 +4,10 @@ from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from src.agents.manager import AgentEntry, LRUAgentManager, TTLAgentManager
-from src.skills.base import Skill
+from comet_agents.agents.manager import AgentEntry, LRUAgentManager, TTLAgentManager
+from comet_agents.skills.base import Skill
 
-CHAT_AGENT_PATH = "src.agents.manager.ChatAgent"
+CHAT_AGENT_PATH = "comet_agents.agents.manager.ChatAgent"
 
 
 @pytest.fixture

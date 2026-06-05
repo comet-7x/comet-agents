@@ -3,7 +3,7 @@
 import threading
 from unittest.mock import MagicMock
 
-from src.agents.manager import AgentEntry, BaseAgentManager
+from comet_agents.agents.manager import AgentEntry, BaseAgentManager
 
 
 def make_response(content: str = "response", parsed=None):
