@@ -193,7 +193,7 @@ class LRUAgentManager(BaseAgentManager):
         if len(self._container) >= self.max_capacity:
             old_id, _ = self._container.popitem(last=False)
             logger.warning(
-                f"Agent container has reached its limit of {self.max_capacity}. FIFO method is used to remove the old Agent: {old_id}"
+                f"Agent container has reached its limit of {self.max_capacity}. LRU method is used to remove the old Agent: {old_id}"
             )
 
         agent = self._create_agent(system_message, **kwargs)
