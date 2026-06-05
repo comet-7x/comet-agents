@@ -47,16 +47,22 @@ class BaseAgentManager(ABC):
         self.model = model
         self._lock = threading.RLock()
 
-    def _create_agent(self, system_message, **kwargs) -> ChatAgent:
+    def _create_agent(self, system_message: BaseMessage | str | None, **kwargs) -> ChatAgent:
         skills: list[Skill] = kwargs.pop("skills", [])
         if skills:
             skill_tools = [tool for skill in skills for tool in skill.tools]
             kwargs["tools"] = kwargs.get("tools", []) + skill_tools
 
-            instructions = "\n\n".join(s.instruction for s in skills if s.instruction)
-            if instructions and isinstance(system_message, str | None):
+            tool_instructions = "\n\n".join(s.instruction for s in skills if s.instruction)
+            if tool_instructions and isinstance(system_message, str | None):
                 system_message = (
-                    f"{system_message}\n\n{instructions}" if system_message else instructions
+                    f"{system_message}\n\n{tool_instructions}"
+                    if system_message
+                    else tool_instructions
+                )
+            elif tool_instructions and isinstance(system_message, BaseMessage):
+                system_message = system_message.create_new_instance(
+                    f"{system_message}\n\n{tool_instructions}"
                 )
 
         return ChatAgent(model=self.model, system_message=system_message, **kwargs)

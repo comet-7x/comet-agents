@@ -15,11 +15,6 @@ def mock_model():
     return MagicMock()
 
 
-# ---------------------------------------------------------------------------
-# TTLAgentManager
-# ---------------------------------------------------------------------------
-
-
 class TestTTLAgentManagerRegistration:
     def test_register_creates_entry(self, mock_model):
         with patch(CHAT_AGENT_PATH):
@@ -162,11 +157,6 @@ class TestTTLAgentManagerCallAgent:
             mgr = TTLAgentManager(model=mock_model, cleanup_interval=9999)
             with pytest.raises(RuntimeError, match="call failed"):
                 await mgr.acall_agent("nonexistent", "hi")
-
-
-# ---------------------------------------------------------------------------
-# LRUAgentManager
-# ---------------------------------------------------------------------------
 
 
 class TestLRUAgentManager:
