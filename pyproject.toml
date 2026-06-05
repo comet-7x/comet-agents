@@ -1,14 +1,12 @@
 [project]
-name = "comet-project"
+name = "comet-agents"
 version = "0.1.0"
-description = "A Comet project — AI Agent / RAG system"
+description = ""
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [{ name = "comet-7x" }]
 dependencies = [
-    # 在这里声明运行时依赖,例如:
-    # "fastapi>=0.115",
-    # "redis>=5.0",
+    "camel-ai>=0.2.90",
 ]
 
 # 开发依赖:PEP 735 标准写法,新版 uv / pip 均支持
