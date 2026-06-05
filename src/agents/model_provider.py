@@ -1,4 +1,5 @@
 import logging
+
 from camel.models import ModelFactory
 from camel.models.base_model import BaseModelBackend
 from camel.types import ModelPlatformType
@@ -11,7 +12,12 @@ class ModelProvider:
         self._factory = ModelFactory()
 
     def create_model(
-        self, model_name, url, api_key, model_config_dict=None, **kwargs
+        self,
+        model_name: str,
+        url: str,
+        api_key: str,
+        model_config_dict: dict | None = None,
+        **kwargs,
     ) -> BaseModelBackend:
         if model_config_dict is None:
             logger.warning("No model config dict provided, using default config.")
