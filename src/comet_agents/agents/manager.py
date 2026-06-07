@@ -53,16 +53,19 @@ class BaseAgentManager(ABC):
             kwargs["tools"] = kwargs.get("tools", []) + skill_tools
 
             tool_instructions = "\n\n".join(s.instruction for s in skills if s.instruction)
-            if tool_instructions and isinstance(system_message, str | None):
-                system_message = (
-                    f"{system_message}\n\n{tool_instructions}"
-                    if system_message
-                    else tool_instructions
-                )
-            elif tool_instructions and isinstance(system_message, BaseMessage):
-                system_message = system_message.create_new_instance(
-                    f"{system_message.content}\n\n{tool_instructions}"
-                )
+            if tool_instructions:
+                if isinstance(system_message, str | None):
+                    system_message = (
+                        f"{system_message}\n\n{tool_instructions}"
+                        if system_message
+                        else tool_instructions
+                    )
+                elif hasattr(system_message, "content"):
+                    system_message.content = (
+                        f"{system_message.content}\\n\\n{tool_instructions}"
+                        if system_message.content
+                        else tool_instructions
+                    )
 
         return ChatAgent(model=self.model, system_message=system_message, **kwargs)
 
