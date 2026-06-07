@@ -7,6 +7,7 @@ requires-python = ">=3.12"
 authors = [{ name = "comet-7x" }]
 dependencies = [
     "camel-ai>=0.2.90",
+    "redis[asyncio]>=5.0",
 ]
 
 # 开发依赖:PEP 735 标准写法,新版 uv / pip 均支持
@@ -19,6 +20,7 @@ dev = [
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
     "pre-commit>=4.6.0",
+    "fakeredis[aioredis]>=2.0",
 ]
 
 [build-system]
