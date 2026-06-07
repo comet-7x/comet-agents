@@ -61,7 +61,7 @@ class BaseAgentManager(ABC):
                 )
             elif tool_instructions and isinstance(system_message, BaseMessage):
                 system_message = system_message.create_new_instance(
-                    f"{system_message}\n\n{tool_instructions}"
+                    f"{system_message.content}\n\n{tool_instructions}"
                 )
 
         return ChatAgent(model=self.model, system_message=system_message, **kwargs)
