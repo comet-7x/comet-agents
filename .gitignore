@@ -33,3 +33,8 @@ htmlcov/
 
 # OS
 .DS_Store
+
+# 忽略本地验证想法和临时测试的文件夹
+playground/
+scratch/
+local_*.py
