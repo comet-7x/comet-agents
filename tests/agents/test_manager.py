@@ -152,9 +152,7 @@ class TestStatelessAgentManagerCallAgent:
 
     async def test_new_records_appended_to_redis(self, mock_model, fake_redis):
         """Records produced by astep() are persisted to Redis after the call."""
-        new_msg = BaseMessage.make_assistant_message(
-            role_name="assistant", content="response text"
-        )
+        new_msg = BaseMessage.make_assistant_message(role_name="assistant", content="response text")
         new_record = MemoryRecord(
             message=new_msg, role_at_backend=OpenAIBackendRole.ASSISTANT, timestamp=2000.0
         )
@@ -215,9 +213,7 @@ class TestStatelessAgentManagerCallAgent:
 class TestStatelessAgentManagerSerializationRoundtrip:
     def test_user_message_roundtrip(self):
         msg = BaseMessage.make_user_message(role_name="user", content="hello tool")
-        record = MemoryRecord(
-            message=msg, role_at_backend=OpenAIBackendRole.USER, timestamp=9999.0
-        )
+        record = MemoryRecord(message=msg, role_at_backend=OpenAIBackendRole.USER, timestamp=9999.0)
         serialized = json.dumps(record.to_dict())
         restored = MemoryRecord.from_dict(json.loads(serialized))
         assert restored.message.content == "hello tool"

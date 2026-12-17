@@ -124,11 +124,23 @@ class BaseAgentManager(ABC):
     ) -> ChatAgentResponse | Generator[ChatAgentResponse, None, None]:
         try:
             entry = self.get_agent_entry(agent_id)
-            with entry.instance_lock:
+            lock = entry.instance_lock
+            lock.acquire()
+            try:
                 response = entry.agent.step(message, response_format=response_format)
                 if isinstance(response, StreamingChatAgentResponse):
-                    return self._wrap_sync_stream(response)
+                    def _locked_stream() -> Generator[ChatAgentResponse, None, None]:
+                        try:
+                            yield from self._wrap_sync_stream(response)
+                        finally:
+                            lock.release()
+
+                    return _locked_stream()
+                lock.release()
                 return response
+            except Exception:
+                lock.release()
+                raise
         except Exception as e:
             raise RuntimeError(f"Agent[{agent_id}] call failed") from e
 
@@ -140,11 +152,25 @@ class BaseAgentManager(ABC):
     ) -> ChatAgentResponse | AsyncGenerator[ChatAgentResponse, None]:
         try:
             entry = self.get_agent_entry(agent_id)
-            with entry.instance_lock:
+            lock = entry.instance_lock
+            lock.acquire()
+            try:
                 response = await entry.agent.astep(message, response_format=response_format)
                 if isinstance(response, AsyncStreamingChatAgentResponse):
-                    return self._wrap_async_stream(response)
+
+                    async def _locked_async_stream() -> AsyncGenerator[ChatAgentResponse, None]:
+                        try:
+                            async for chunk in self._wrap_async_stream(response):
+                                yield chunk
+                        finally:
+                            lock.release()
+
+                    return _locked_async_stream()
+                lock.release()
                 return response
+            except Exception:
+                lock.release()
+                raise
         except Exception as e:
             raise RuntimeError(f"Agent[{agent_id}] call failed") from e
 
